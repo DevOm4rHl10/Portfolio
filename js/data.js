@@ -10,7 +10,8 @@
    title     Project name shown on the plot sign (keep it short).
    subtitle  A few words under the title on the sign, e.g. 'UK crime hotspots'.
    tagline   One sentence: what it is / what it does.
-   availability  Optional note under the buttons, e.g. 'Chrome Web Store release coming soon.'
+   availability  Optional note under the buttons.
+   liveLabel Optional text for the live-link button (default: 'Open the live site').
    status    'complete'     -> fully grown plant, with its quality star
              'in-progress'  -> still growing, no star yet (quality is decided at harvest)
    stage     Only for in-progress projects: how far along it is.
@@ -95,7 +96,8 @@ window.PORTFOLIO = {
       { text: 'مرحبا', lang: 'ar', dir: 'rtl', name: 'Arabic' },
       { text: 'Bonjour', lang: 'fr', name: 'French' },
       { text: '안녕하세요', lang: 'ko', name: 'Korean' },
-      { text: 'Përshëndetje', lang: 'sq', name: 'Albanian' }
+      { text: 'Përshëndetje', lang: 'sq', name: 'Albanian' },
+      { text: 'Γεια σας', lang: 'el', name: 'Greek' }
     ],
 
     about: [
@@ -277,7 +279,6 @@ window.PORTFOLIO = {
         'and explains every pick.',
       quality: 'iridium',
       status: 'complete',
-      availability: 'Chrome Web Store release coming soon.',
       stack: ['JavaScript', 'Recommender systems', 'Last.fm API', 'Spotify API', 'Chrome extension', 'Node.js'],
       built:
         'Overture takes your top Spotify artists, or artists you type, gets similar artists from Last.fm, ' +
@@ -299,7 +300,8 @@ window.PORTFOLIO = {
           '(median listeners fell from about 17K to 6K), so the popup offers three modes instead of a slider.'
       ],
       skills: ['Recommender systems', 'Popularity-bias correction', 'Experiment design', 'Cross-script text matching'],
-      links: { live: '', source: 'https://github.com/DevOm4rHl10/Overture' }
+      liveLabel: 'Get it on the Chrome Web Store',
+      links: { live: 'https://chromewebstore.google.com/detail/overture/lagmlfgdajlgjpdbjjmdegpmclbidmbl', source: 'https://github.com/DevOm4rHl10/Overture' }
     },
     {
       id: 'gotham',

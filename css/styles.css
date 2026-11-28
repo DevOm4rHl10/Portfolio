@@ -1543,6 +1543,66 @@ p:last-child {
   }
 }
 
+
+/* ==========================================================================
+   Phone layout fixes: nothing may be wider than its box
+   ========================================================================== */
+@media (max-width: 40rem) {
+  /* less frame padding, so content gets the width */
+  .dialog {
+    padding: calc(var(--px) * 3 + 0.9rem) calc(var(--px) * 3 + 0.85rem);
+  }
+  /* the hero column may shrink below its content's natural width */
+  .hero .dialog {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portrait {
+    grid-template-columns: auto minmax(0, 1fr);
+    width: 100%;
+  }
+  .greet {
+    max-width: 100%;
+  }
+  .greet-word {
+    flex: 1;
+    min-width: 0;
+  }
+  .greet-text {
+    font-size: 1rem;
+  }
+  .hero-role {
+    font-size: var(--step-0);
+  }
+  .hero-quote {
+    padding-right: 0.75rem;
+  }
+  /* email on one line instead of splitting mid-word */
+  .contact-email {
+    font-size: clamp(0.95rem, 4.6vw, 1.625rem);
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+  /* long words in narrow book labels and cards wrap instead of overflowing */
+  .book h3,
+  .book-author,
+  .book-note,
+  .plot-info,
+  .sign h3 {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 23rem) {
+  .portrait-frame {
+    width: 4.75rem;
+  }
+  .greet-arrow {
+    width: 24px;
+  }
+  .greet-text {
+    font-size: 0.9rem;
+  }
+}
+
 /* 8. Project page ---------------------------------------------------------- */
 .project-main {
   padding-block: 1rem 3.5rem;

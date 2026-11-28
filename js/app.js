@@ -787,7 +787,7 @@
               (p.stack && p.stack.length ? '<dt>Built with</dt><dd>' + esc(p.stack.join(', ')) + '</dd>' : '') +
             '</dl>' +
             '<div class="project-actions">' +
-              linkButton(links.live, 'Open the live site', true) +
+              linkButton(links.live, p.liveLabel || 'Open the live site', true) +
               linkButton(links.source, 'View the source code') +
             '</div>' +
             (p.availability ? '<p class="availability">' + esc(p.availability) + '</p>' : '') +
