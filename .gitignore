@@ -1,0 +1,22 @@
+# LaTeX build leftovers
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.xdv
+
+# Local preview builds (see below)
+build/
+
+# Scratch files
+res.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*~
+.vscode/
+.idea/

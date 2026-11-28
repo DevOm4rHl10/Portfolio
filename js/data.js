@@ -56,7 +56,7 @@ window.PORTFOLIO = {
     linkedin: 'https://www.linkedin.com/in/omar-holeihel-a48b573b1/',
 
     // Your CV, next to index.html. Opens in a new tab. '' hides the buttons.
-    cv: 'CV_HOLEIHEL_Eng.pdf',
+    cv: 'CVs/CV_HOLEIHEL_Eng.pdf',
 
     /* Quote shown under the intro.
        `default` is used in every season. Give a season its own quote to swap it

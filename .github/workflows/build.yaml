@@ -1,0 +1,57 @@
+name: Build CVs and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile CVs
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            CV_HOLEIHEL_ENG_ATS.tex
+            CV_HOLEIHEL_ATS_FR.tex
+          working_directory: cv
+
+      - name: Commit PDFs to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f cv/CV_HOLEIHEL_ENG_ATS.pdf cv/CV_HOLEIHEL_ATS_FR.pdf
+          git diff --cached --quiet || (git commit -m "Update CV PDFs [skip ci]" && git push)
+
+      - name: Copy site (English CV only, no LaTeX files)
+        run: |
+          mkdir _site
+          rsync -a \
+            --exclude='_site' --exclude='.git' --exclude='.github' \
+            --exclude='*.tex' --exclude='*.aux' --exclude='*.log' \
+            --exclude='*.out' --exclude='*.fls' --exclude='*.fdb_latexmk' \
+            --exclude='*.synctex.gz' \
+            --exclude='CV_HOLEIHEL_ATS_FR.pdf' \
+            ./ _site/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
