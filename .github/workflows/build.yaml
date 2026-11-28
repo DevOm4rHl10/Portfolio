@@ -27,15 +27,15 @@ jobs:
         uses: xu-cheng/latex-action@v3
         with:
           root_file: |
-            CV_HOLEIHEL_ENG_ATS.tex
-            CV_HOLEIHEL_ATS_FR.tex
-          working_directory: cv
+            CV_HOLEIHEL_Eng.tex
+            CV_HOLEIHEL_Fr.tex
+          working_directory: CVs
 
       - name: Commit PDFs to the repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f cv/CV_HOLEIHEL_ENG_ATS.pdf cv/CV_HOLEIHEL_ATS_FR.pdf
+          git add -f CVs/CV_HOLEIHEL_Eng.pdf CVs/CV_HOLEIHEL_Fr.pdf
           git diff --cached --quiet || (git commit -m "Update CV PDFs [skip ci]" && git push)
 
       - name: Copy site (English CV only, no LaTeX files)
@@ -46,7 +46,7 @@ jobs:
             --exclude='*.tex' --exclude='*.aux' --exclude='*.log' \
             --exclude='*.out' --exclude='*.fls' --exclude='*.fdb_latexmk' \
             --exclude='*.synctex.gz' \
-            --exclude='CV_HOLEIHEL_ATS_FR.pdf' \
+            --exclude='CV_HOLEIHEL_Fr.pdf' \
             ./ _site/
 
       - uses: actions/upload-pages-artifact@v3
