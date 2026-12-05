@@ -51,8 +51,6 @@
      \vspace*{-2ex}{\color{cvblue}\hrulefill}\par}
 \newcommand{\fillme}[1]{\textcolor{red}{\textbf{[#1]}}}
 \newcommand{\rlink}[2]{\href{#1}{\textcolor{cvblue}{#2}}} % lien visible dans la colonne droite
-% Titre de projet cliquable : en gras, en bleu, ouvre le projet
-\newcommand{\project}[2]{\href{#1}{\textcolor{cvblue}{\textbf{#2}}}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \usepackage[colorlinks = true, urlcolor = white, linkcolor = white]{hyperref}
@@ -81,12 +79,13 @@
 \raggedright
 \vspace*{2.5ex}\vspace*{\topnudge}
 
-\Large Omar \textsc{Holeihel}\normalsize\\[0.6ex]
+{\fontsize{21}{25}\selectfont\bfseries Omar \textsc{Holeihel}}\\[1ex]
 \textbf{Stage Data Science \& Machine Learning}\\[0.3ex]
 {\small Élève-ingénieur en informatique, INSA Lyon (4\textsuperscript{e} année)}
 
 \vspace*{1.5ex}
-\null\hfill\includegraphics[width=0.65\textwidth]{linkedIn.png}\hfill\null
+% Photo: linkedIn_round.png is a round copy of linkedIn.png
+\null\hfill\includegraphics[width=0.65\textwidth]{linkedIn_round.png}\hfill\null
 
 \headleft{Profil}
 \small
@@ -172,18 +171,17 @@
 \end{itemize}
 
 %%%%%% PROJETS %%%%%%%%%%%%%%%
-% Chaque titre est un lien : Overture -> Chrome Web Store, Gotham -> carte en ligne,
-% Meowf -> démo en ligne.
+% Détails et liens des projets : sur le portfolio (source unique).
 \headright{Projets}
-\project{https://chromewebstore.google.com/detail/overture/lagmlfgdajlgjpdbjjmdegpmclbidmbl}{Overture} (JavaScript, API Last.fm) -- Chrome Web Store\\
+\textbf{Overture} (JavaScript, API Last.fm) -- extension Chrome\\
 \smaller{Popularité médiane des recommandations réduite de 17K à 6K auditeurs, par un re-classement selon un score de rareté calculé par scène musicale.}
 \is
 \smaller{Rapprochement des noms d'artistes sur 5 alphabets (32\,264 noms, aucune fausse fusion constatée), grâce à une couche de translittération.}
 
-\project{https://devom4rhl10.github.io/Gotham/}{Gotham} (Python, statistiques spatiales, GitHub Actions)\\
+\textbf{Gotham} (Python, statistiques spatiales, GitHub Actions)\\
 \smaller{Cartographie des points chauds de criminalité au Royaume-Uni sur 12 mois de données policières ouvertes (Getis-Ord Gi*, contrôle du FDR) : 76\,\% des points chauds persistent d'un mois à l'autre.}
 
-\project{https://meowf.onrender.com/}{Meowf Investigations} (PyTorch, ONNX, Flask, Docker)\\
+\textbf{Meowf Investigations} (PyTorch, ONNX, Flask, Docker)\\
 \smaller{Précision de 81,5\,\% (F1 0,815, AUC 0,894) sur 4\,960 photos de test, avec un CNN chien/chat entraîné de zéro et un contrôle des fuites de données.}
 \is
 \smaller{Application servie avec Grad-CAM en 200 Mo de mémoire, par export ONNX et réécriture de la rétropropagation en NumPy.}

@@ -51,8 +51,6 @@
 % Placeholder for a figure only you know -- prints in red so you cannot miss it
 \newcommand{\fillme}[1]{\textcolor{red}{\textbf{[#1]}}}
 \newcommand{\rlink}[2]{\href{#1}{\textcolor{cvblue}{#2}}} % visible link in the right column
-% Clickable project title: bold, in the CV's blue, opens the project
-\newcommand{\project}[2]{\href{#1}{\textcolor{cvblue}{\textbf{#2}}}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \usepackage[colorlinks = true, urlcolor = white, linkcolor = white]{hyperref}
@@ -81,12 +79,13 @@
 \raggedright
 \vspace*{2.5ex}\vspace*{\topnudge}
 
-\Large Omar \textsc{Holeihel}\normalsize\\[0.6ex]
+{\fontsize{21}{25}\selectfont\bfseries Omar \textsc{Holeihel}}\\[1ex]
 \textbf{Data Science \& Machine Learning Intern}\\[0.3ex]
 {\small Computer Engineering, INSA Lyon (4th year)}
 
 \vspace*{1.5ex}
-\null\hfill\includegraphics[width=0.65\textwidth]{linkedIn.png}\hfill\null
+% Photo: linkedIn_round.png is a round copy of linkedIn.png
+\null\hfill\includegraphics[width=0.65\textwidth]{linkedIn_round.png}\hfill\null
 
 \headleft{Profile}
 \small
@@ -172,18 +171,17 @@ Fourth-year Computer Engineering student at INSA Lyon, with a BSc in Applied Mat
 \end{itemize}
 
 %%%%%% PROJECTS %%%%%%%%%%%%%%%
-% Each title is a link: Overture -> Chrome Web Store, Gotham -> the live map,
-% Meowf -> the live demo.
+% Project details and links live on the portfolio (single source of truth).
 \headright{Projects}
-\project{https://chromewebstore.google.com/detail/overture/lagmlfgdajlgjpdbjjmdegpmclbidmbl}{Overture} (JavaScript, Last.fm API) -- Chrome Web Store\\
+\textbf{Overture} (JavaScript, Last.fm API) -- Chrome extension\\
 \smaller{Cut the median popularity of recommendations from 17K to 6K listeners, by re-ranking similar artists with a per-scene obscurity score.}
 \is
 \smaller{Matched artist names across 5 scripts on 32,264 names with no false merge found, via a transliteration layer.}
 
-\project{https://devom4rhl10.github.io/Gotham/}{Gotham} (Python, spatial statistics, GitHub Actions)\\
+\textbf{Gotham} (Python, spatial statistics, GitHub Actions)\\
 \smaller{Mapped UK crime-harm hotspots from 12 months of open police data with Getis-Ord Gi* and FDR control; found that 76\% of hotspots persist month to month.}
 
-\project{https://meowf.onrender.com/}{Meowf Investigations} (PyTorch, ONNX, Flask, Docker)\\
+\textbf{Meowf Investigations} (PyTorch, ONNX, Flask, Docker)\\
 \smaller{Reached 81.5\% accuracy (F1 0.815, AUC 0.894) on 4,960 held-out photos, by training a dog/cat CNN from scratch with a leakage check.}
 \is
 \smaller{Served it with Grad-CAM in 200 MB of memory, by exporting to ONNX and rewriting the backward pass in NumPy.}

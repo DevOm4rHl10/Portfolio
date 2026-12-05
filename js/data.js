@@ -1,5 +1,4 @@
 /* ==========================================================================
-   YOUR CONTENT LIVES HERE
    Everything on the site (name, intro, projects, books, links) is read
    from this one file. Edit it, save, refresh the page. No build step.
 
@@ -12,6 +11,8 @@
    tagline   One sentence: what it is / what it does.
    availability  Optional note under the buttons.
    liveLabel Optional text for the live-link button (default: 'Open the live site').
+   offline   Optional: a finished project that no longer runs. Adds an 'Offline' tag on
+             its card and this note on its page.
    status    'complete'     -> fully grown plant, with its quality star
              'in-progress'  -> still growing, no star yet (quality is decided at harvest)
    stage     Only for in-progress projects: how far along it is.
@@ -90,10 +91,10 @@ window.PORTFOLIO = {
     /* Greeting box above the avatar: visitors click it (or the arrows) to see
        the next one. Shown in this order. dir: 'rtl' for right-to-left scripts. */
     greetings: [
+      { text: 'مرحبا', lang: 'ar', dir: 'rtl', name: 'Arabic' },
       { text: 'Здравствуйте', lang: 'ru', name: 'Russian' },
       { text: 'Hola', lang: 'es', name: 'Spanish' },
       { text: 'Hello', lang: 'en', name: 'English' },
-      { text: 'مرحبا', lang: 'ar', dir: 'rtl', name: 'Arabic' },
       { text: 'Bonjour', lang: 'fr', name: 'French' },
       { text: '안녕하세요', lang: 'ko', name: 'Korean' },
       { text: 'Përshëndetje', lang: 'sq', name: 'Albanian' },
@@ -300,8 +301,10 @@ window.PORTFOLIO = {
           '(median listeners fell from about 17K to 6K), so the popup offers three modes instead of a slider.'
       ],
       skills: ['Recommender systems', 'Popularity-bias correction', 'Experiment design', 'Cross-script text matching'],
-      liveLabel: 'Get it on the Chrome Web Store',
-      links: { live: 'https://chromewebstore.google.com/detail/overture/lagmlfgdajlgjpdbjjmdegpmclbidmbl', source: 'https://github.com/DevOm4rHl10/Overture' }
+      offline:
+        'Offline since December 2026: the Last.fm API that Overture depends on is no longer free to use. ' +
+        'The code, the experiments and this write-up are all still here.',
+      links: { live: '', source: 'https://github.com/DevOm4rHl10/Overture' }
     },
     {
       id: 'gotham',

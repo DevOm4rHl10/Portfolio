@@ -520,7 +520,7 @@
       var label = p.title + (p.subtitle ? ', ' + p.subtitle : '') + '. ' + (grown
         ? 'Complete. ' + (q === 'none' ? QUALITY[q].meaning : QUALITY[q].label + ' quality: ' +
           QUALITY[q].meaning.toLowerCase()) + '.'
-        : progressText(p) + '.');
+        : progressText(p) + '.') + (p.offline ? ' Currently offline.' : '');
       return '<li style="--i:' + i + '">' +
         '<a class="plot-link" href="project.html?id=' + encodeURIComponent(p.id) +
           '" aria-label="' + esc(label) + '">' +
@@ -535,6 +535,7 @@
                 (grown ? 'Complete' : 'In progress: ' + esc(STAGES[stageOf(p)].tag.toLowerCase())) +
               '</span>' +
               (q !== 'none' ? '<span class="tag tag--quality">' + QUALITY[q].label + '</span>' : '') +
+              (p.offline ? '<span class="tag tag--offline">Offline</span>' : '') +
             '</div>' +
             ((p.stack || []).length
               ? '<ul class="tech">' + p.stack.slice(0, 4).map(function (t) {
@@ -786,6 +787,7 @@
               (p.year ? '<dt>Year</dt><dd>' + esc(p.year) + '</dd>' : '') +
               (p.stack && p.stack.length ? '<dt>Built with</dt><dd>' + esc(p.stack.join(', ')) + '</dd>' : '') +
             '</dl>' +
+            (p.offline ? '<p class="offline-note" role="note">' + esc(p.offline) + '</p>' : '') +
             '<div class="project-actions">' +
               linkButton(links.live, p.liveLabel || 'Open the live site', true) +
               linkButton(links.source, 'View the source code') +
